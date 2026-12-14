@@ -105,7 +105,7 @@ export function Hero() {
             initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
             transition={{ delay: 0.24, duration: 0.5, ease: "easeOut" }}
           >
-            <a className="inline-flex min-h-12 items-center gap-2 rounded-full border border-ink bg-surface px-5 text-sm font-bold text-ink transition-colors duration-200 hover:bg-ink hover:text-white" href={sitePath("/#academic-works")}>
+            <a className="inline-flex min-h-12 items-center gap-2 rounded-full border border-ink bg-surface px-5 text-sm font-bold text-ink transition-colors duration-200 hover:bg-ink hover:text-white" href={sitePath("/#projects")}>
               {hero.primaryAction} <ArrowRight aria-hidden="true" size={16} />
             </a>
             <a className="inline-flex min-h-12 items-center gap-2 rounded-full border border-line bg-surface px-5 text-sm font-bold text-ink transition-colors duration-200 hover:border-ink/30 hover:bg-elevated lg:hidden" href="#footer">
@@ -135,7 +135,7 @@ export function Hero() {
             <ul className="divide-y divide-line">
               {hero.focusAreas.map((area) => (
                 <li className="py-4 first:pt-4 last:pb-1" key={area.title}>
-                  <a className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4" href={sitePath("/#academic-works")}>
+                  <a className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4" href={sitePath("/#projects")}>
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="font-display text-sm font-extrabold tracking-[-0.02em] text-ink group-hover:underline underline-offset-4">
                         {area.title}

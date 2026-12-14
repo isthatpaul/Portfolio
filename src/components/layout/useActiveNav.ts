@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 const staticBasePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
 const EXPERIENCE_HASH = "#experience";
 const FOOTER_HASH = "#footer";
-const HOME_SECTION_IDS = ["hero", "academic-works", "experience", "footer"] as const;
+const HOME_SECTION_IDS = ["hero", "projects", "experience", "footer"] as const;
 
 /** Strip the configured basePath and any trailing slash so routes compare cleanly. */
 export function normalizePathname(pathname: string | null) {
@@ -23,9 +23,9 @@ export function normalizePathname(pathname: string | null) {
 /**
  * Returns the `href` of the navigation item that should be highlighted.
  * - `/about` and `/life` match their routes.
- * - On `/`, tracks `#hero`, `#academic-works`, and `#experience` so scrolling
+ * - On `/`, tracks `#hero`, `#projects`, and `#experience` so scrolling
  *   down into Experience (and Footer) activates `/#experience`, and scrolling
- *   back up into Academic Works or Hero reliably returns to `/`.
+ *   back up into Projects or Hero reliably returns to `/`.
  */
 export function useActiveNav() {
   const path = normalizePathname(usePathname());
@@ -69,7 +69,7 @@ export function useActiveNav() {
         setHomeActiveHref(null);
       } else if (window.location.hash === EXPERIENCE_HASH) {
         setHomeActiveHref("/#experience");
-      } else if (window.location.hash === "" || window.location.hash === "#hero" || window.location.hash === "#academic-works") {
+      } else if (window.location.hash === "" || window.location.hash === "#hero" || window.location.hash === "#projects") {
         setHomeActiveHref("/");
       } else {
         computeActiveFromViewport();

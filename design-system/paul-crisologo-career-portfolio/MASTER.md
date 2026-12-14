@@ -42,7 +42,7 @@ Use an 8px base scale: 8, 16, 24, 32, 48, 64, 80, 112. Desktop layout is `300px 
 - Profile rail: monogram avatar, identity stack, two pill actions, vertical navigation with selected sky-blue wash.
 - Main nav: floating outlined pill switcher with a compact dark `Get in touch ↗` action.
 - Hero: handwritten greeting, two-line ink headline, three-sentence intro, solid dark CTA, geometric line-art illustration.
-- Academic work: two-column white cards, 16px radius, flat border, small metadata chips, and a text action with arrow.
+- Projects: two-column white cards, 16px radius, flat border, small metadata chips, and a text action with arrow.
 - Timeline: left date rail, thin rule, circular markers, and open editorial entries.
 - References: two-column quote cards with a narrow sky-blue rule.
 - Contact: split details/form layout with visible labels and inline success state.

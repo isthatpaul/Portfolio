@@ -14,7 +14,6 @@ import {
   Mail,
   Route,
   Terminal,
-  Timer,
   UsersRound,
 } from "lucide-react";
 import type { IconName } from "@/data/portfolio";
@@ -30,7 +29,6 @@ const icons: Record<IconName, LucideIcon> = {
   database: Database,
   route: Route,
   terminal: Terminal,
-  timer: Timer,
   briefcase: BriefcaseBusiness,
   users: UsersRound,
   calendar: CalendarDays,

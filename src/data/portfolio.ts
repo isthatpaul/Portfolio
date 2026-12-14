@@ -3,8 +3,7 @@ export type ProjectCategory =
   | "NLP & Classification"
   | "Computer Architecture"
   | "Systems & Assembly"
-  | "Distributed Systems"
-  | "Web Application";
+  | "Distributed Systems";
 
 export type IconName =
   | "brain"
@@ -17,7 +16,6 @@ export type IconName =
   | "database"
   | "route"
   | "terminal"
-  | "timer"
   | "briefcase"
   | "users"
   | "calendar"
@@ -168,7 +166,7 @@ export const portfolioData = {
   sectionCopy: {
     projects: {
       title: "Projects",
-      description: "Selected projects spanning ML forecasting, NLP classification, cache architecture, x86-64 assembly, distributed databases, and web apps.",
+      description: "Selected projects spanning ML forecasting, NLP classification, cache architecture, x86-64 assembly, and distributed databases.",
       inspectAction: "Overview & details",
       walkthroughNote: "Public repository and report links aren't posted for this project yet. Browse other code on GitHub or reach out for a technical walkthrough.",
       githubAction: "View GitHub profile",
@@ -316,24 +314,6 @@ export const portfolioData = {
         "Log-based global failure recovery and automated 3× failure-and-recovery test suite",
       ],
       repoUrl: "https://github.com/jiylu/enrollment-ddb-1",
-    },
-    {
-      id: "lockin-app",
-      title: "Lockin",
-      context: "Independent React & TypeScript app",
-      category: "Web Application",
-      summary: "Minimalist deep-work focus cockpit combining a Pomodoro timer, pinned task list, Web Audio ambient soundscapes, and daily streak tracking.",
-      details: "Built with React 19, TypeScript, and Vite as an offline-capable focus workspace featuring 25/5/15-minute Pomodoro sessions, keyboard shortcuts, task filtering and pinning, generative ambient audio (rain, fireplace, café, forest) via the Web Audio API, and localStorage persistence with automatic midnight streak resets.",
-      icon: "timer",
-      tags: ["TypeScript", "React", "Vite", "Web Audio API"],
-      outcomes: [
-        "Pomodoro focus timer with progress ring, Space/Enter shortcuts, and live tab-title countdown",
-        "Task management with pinning, status filtering, and offline localStorage persistence",
-        "Web Audio API ambient soundscapes and daily focus-minute streak tracker",
-      ],
-      liveUrl: "https://lockin-app-gold.vercel.app/",
-      liveLabel: "Live app",
-      repoUrl: "https://github.com/isthatpaul/lockin-app",
     },
   ] satisfies Project[],
   experience: [

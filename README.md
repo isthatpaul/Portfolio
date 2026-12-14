@@ -9,7 +9,7 @@ This is the career e-portfolio of **Paul Martin Ryan Alipio Crisologo**, a Compu
 ## What is included
 
 - A responsive editorial portfolio with Work, About, and Life and all views.
-- Projects covering Formula 1 ML forecasting, NLP misinformation detection, 8-Way BSA cache simulation, C & x86-64 benchmarking, a 3-node distributed database, and a focus web app, linked directly to GitHub and live demos.
+- Projects covering Formula 1 ML forecasting, NLP misinformation detection, 8-Way BSA cache simulation, C & x86-64 benchmarking, and a 3-node distributed database, linked directly to GitHub and live demos.
 - Experience and leadership entries from DLSU Data Science Society, DLSU Tech Summit, and La Salle Computer Society.
 - A scrapbook-style Life and all gallery featuring campus, sports, tech events, and personal moments.
 - Resume, LinkedIn, GitHub, and email contact actions.

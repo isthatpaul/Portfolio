@@ -1,23 +1,34 @@
-export type AcademicWorkCategory = "AI & Research" | "Software & Systems" | "Data Analytics";
+export type ProjectCategory =
+  | "ML & Forecasting"
+  | "NLP & Classification"
+  | "Computer Architecture"
+  | "Systems & Assembly"
+  | "Distributed Systems"
+  | "Web Application";
 
 export type IconName =
   | "brain"
   | "camera"
   | "chart"
+  | "cpu"
+  | "file-search"
   | "file-text"
+  | "gauge"
   | "database"
   | "route"
+  | "terminal"
+  | "timer"
   | "briefcase"
   | "users"
   | "calendar"
   | "graduation-cap"
   | "mail";
 
-export interface AcademicWork {
+export interface Project {
   id: string;
   title: string;
   context: string;
-  category: AcademicWorkCategory;
+  category: ProjectCategory;
   summary: string;
   details: string;
   icon: IconName;
@@ -28,6 +39,9 @@ export interface AcademicWork {
     alt: string;
     caption: string;
   };
+  liveUrl?: string;
+  liveLabel?: string;
+  demoUrl?: string;
   reportUrl?: string;
   repoUrl?: string;
 }
@@ -107,7 +121,7 @@ export const portfolioData = {
     headline: "A little about me.",
     paragraphs: [
       "I’m Paul, a Computer Science undergraduate majoring in Software Technology at De La Salle University (Class of 2028). I like taking systems apart to understand how they work, then writing software that puts those pieces to practical use.",
-      "Most of my coursework and independent projects sit across software engineering and data science: supervised ML pipelines in Python, clustering analyses in Pandas, normalized SQL schemas, and weighted graph algorithms in Java.",
+      "Most of my coursework and independent projects sit across machine learning, natural language processing, and data-driven software: probabilistic forecasting models and Monte Carlo simulators in Python, TF-IDF and sentiment text-classification pipelines, and interactive Streamlit dashboards.",
       "Outside class, I work with the Data and Research committee at DLSU Data Science Society, help coordinate DLSU Tech Summit, and serve as a Junior Officer in La Salle Computer Society.",
       "I’m looking for software engineering, data, or machine learning internships where I can ship production code and learn from strong engineering teams.",
     ],
@@ -130,31 +144,31 @@ export const portfolioData = {
       lineOne: "Software built on",
       lineTwo: "data, models, and clean systems.",
     },
-    intro: "Computer Science undergraduate at DLSU ('28) building predictive models, relational database schemas, graph routing algorithms, and responsive web interfaces.",
-    primaryAction: "Explore my work",
+    intro: "Computer Science undergraduate at DLSU ('28) building predictive ML pipelines, NLP classifiers, and interactive data applications in Python.",
+    primaryAction: "Explore my projects",
     focusHeading: "Technical focus",
     focusAreas: [
       {
-        title: "Machine Learning & Data",
-        stack: "Python · scikit-learn · Pandas",
-        detail: "Predictive race-outcome pipelines and unsupervised film clustering.",
+        title: "Predictive Modeling & Simulation",
+        stack: "Python · scikit-learn · Bayesian Elo · Monte Carlo",
+        detail: "Chronologically validated F1 season and Grand Prix forecasting engines with interactive Streamlit dashboards.",
       },
       {
-        title: "Relational Systems",
-        stack: "SQL · ER Design",
-        detail: "Normalized utility billing schemas covering accounts, meters, and ledgers.",
+        title: "Natural Language Processing",
+        stack: "Python · NLTK · TF-IDF · VADER",
+        detail: "Text preprocessing, misinformation classification across 44k+ news articles, and sentiment-bias scoring.",
       },
       {
-        title: "Graph Algorithms",
-        stack: "Java · Weighted Graphs",
-        detail: "Delay-aware LRT and MRT route computation across transit networks.",
+        title: "Data Pipelines & Evaluation",
+        stack: "Pandas · NumPy · SciPy · Plotly",
+        detail: "Leak-free feature engineering, out-of-time backtesting, SMOTE balancing, and model diagnostics.",
       },
     ],
   },
   sectionCopy: {
-    academicWorks: {
-      title: "Academic Works",
-      description: "Four CS projects spanning supervised machine learning, unsupervised clustering, relational database design, and delay-aware graph routing.",
+    projects: {
+      title: "Projects",
+      description: "Selected projects spanning ML forecasting, NLP classification, cache architecture, x86-64 assembly, distributed databases, and web apps.",
       inspectAction: "Overview & details",
       walkthroughNote: "Public repository and report links aren't posted for this project yet. Browse other code on GitHub or reach out for a technical walkthrough.",
       githubAction: "View GitHub profile",
@@ -216,57 +230,112 @@ export const portfolioData = {
       category: "Campus",
     },
   ] satisfies LifeMoment[],
-  academicWorks: [
+  projects: [
     {
-      id: "f1-predictive-model",
-      title: "F1 Predictive Model",
-      context: "Machine Learning coursework",
-      category: "AI & Research",
-      summary: "Supervised Python pipeline predicting Formula 1 race outcomes from historical driver, qualifying, and circuit features.",
-      details: "Built a scikit-learn workflow covering historical race-data cleaning, driver and track feature engineering, cross-model evaluation, and feature-importance analysis to trace which race variables drive predicted standings.",
-      icon: "brain",
-      tags: ["Python", "scikit-learn", "Feature Engineering"],
-      outcomes: ["Historical race-data preprocessing", "Supervised model comparison", "Feature-importance analysis"],
+      id: "f1-predictor-lab",
+      title: "F1 Predictor Lab",
+      context: "Independent ML & Streamlit app",
+      category: "ML & Forecasting",
+      summary: "Formula 1 forecasting engine and interactive Streamlit dashboard separating driver skill from car pace with a Bayesian Elo model and Monte Carlo simulation.",
+      details: "Trained on 2018–2026 Grand Prix, Sprint, and Qualifying data (3,964 entries) using a teammate-adjusted Bayesian Elo engine and Monte Carlo simulations across 6 interactive Streamlit views — including 2027 championship forecasts, single-weekend race prediction, a round-by-round 2026 backtest, driver-vs-car quadrants, and a live what-if simulator.",
+      icon: "gauge",
+      tags: ["Python", "scikit-learn", "Streamlit", "Monte Carlo"],
+      outcomes: [
+        "Out-of-time validation (2021–2026): 2.65 pos MAE post-qualifying, 56.9% exact winner, 89.8% Top 3",
+        "Season forecast model: 32.8 pts MAE (R² = 0.872), 0.909 Spearman, 4/6 champions picked",
+        "6-view live Streamlit dashboard with 2,000–10,000-run Monte Carlo what-if simulation",
+      ],
+      liveUrl: "https://pauls-f1-lab.streamlit.app",
+      liveLabel: "Live dashboard",
+      repoUrl: "https://github.com/isthatpaul/F1",
     },
     {
-      id: "tmdb-clustering",
-      title: "TMDB Clustering",
-      context: "Data Mining & Analytics",
-      category: "Data Analytics",
-      summary: "Unsupervised segmentation of TMDB film metadata grouping titles by genre mix, popularity, and audience ratings.",
-      details: "Cleaned and scaled TMDB movie records in Pandas, evaluated dimensionality-reduction and clustering configurations, and profiled each cluster visually to compare genre, release, and audience-rating patterns.",
-      icon: "chart",
-      tags: ["Python", "Pandas", "Clustering"],
-      outcomes: ["Metadata cleaning & feature scaling", "Clustering parameter experiments", "Visual cluster profiling"],
+      id: "fake-news-detector",
+      title: "Fake News Detector",
+      context: "Independent NLP classification pipeline",
+      category: "NLP & Classification",
+      summary: "NLP misinformation classification pipeline analyzing ~44,898 labeled news articles with TF-IDF vectorization, multi-model evaluation, and VADER sentiment bias analysis.",
+      details: "End-to-end Jupyter pipeline over ~44,898 Kaggle Fake and Real News articles covering text cleaning (URL/HTML stripping, stopword removal, lemmatization), 10,000-feature unigram and bigram TF-IDF vectorization, comparative training across Logistic Regression, Multinomial Naive Bayes, and SMOTE-balanced classifiers, plus VADER sentiment bias scoring and feature-importance visualizations.",
+      icon: "file-search",
+      tags: ["Python", "scikit-learn", "NLTK", "TF-IDF"],
+      outcomes: [
+        "NLTK preprocessing & 10,000-feature unigram/bigram TF-IDF pipeline (~44,898 articles)",
+        "Model comparison across Logistic Regression, Multinomial Naive Bayes, and SMOTE",
+        "Precision, recall, F1, confusion matrices, and VADER sentiment bias analysis",
+      ],
+      repoUrl: "https://github.com/isthatpaul/Fake-News-Detector",
     },
     {
-      id: "utility-billing-schema",
-      title: "Public Utility Billing System",
-      context: "Database Management Systems",
-      category: "Software & Systems",
-      summary: "Normalized SQL schema modeling utility customer accounts, metered usage readings, billing cycles, and payment ledgers.",
-      details: "Defined entity-relationship boundaries, primary and foreign key constraints, and normalized tables separating subscriber accounts, periodic meter readings, invoice line items, and payment settlements for reliable billing queries.",
+      id: "cache-memory-simulator",
+      title: "Cache Memory Simulator",
+      context: "Computer Architecture · Team project",
+      category: "Computer Architecture",
+      summary: "Interactive client-side simulator comparing 8-Way Block Set Associative LRU vs. MRU cache replacement policies across a 1024-block main memory.",
+      details: "Built a TypeScript and React simulator modeling 8-Way Block Set Associative caches (configurable block size, cache blocks, Non-Load-Through vs. Load-Through read policies, and Tc/Tm timings) with step-by-step playback, side-by-side cache matrices, a 7-metric LRU vs. MRU performance ledger, architectural diagrams, downloadable trace logs, and Vitest unit tests.",
+      icon: "cpu",
+      tags: ["TypeScript", "React", "Tailwind CSS", "Vitest"],
+      outcomes: [
+        "Side-by-side 8-Way BSA LRU vs. MRU matrices with address bit partitioning (Tag | Set | Word)",
+        "7-metric comparative ledger covering hit/miss rates, AMAT, and Load-Through vs. Non-Load-Through",
+        "Step-by-step animated execution trace, architecture drawings, and Vitest simulator test suite",
+      ],
+      liveUrl: "https://csarch2-g9-cache-machine.vercel.app",
+      liveLabel: "Live simulator",
+      demoUrl: "https://www.youtube.com/watch?v=CfiriFC2TwA",
+      repoUrl: "https://github.com/DaniMarsh/CSARCH2-G9-Cache-Machine",
+    },
+    {
+      id: "car-acceleration-x64",
+      title: "Car Acceleration (C & x86-64)",
+      context: "LBYARCH project · C & NASM",
+      category: "Systems & Assembly",
+      summary: "Benchmarks a C reference implementation against a Windows x86-64 NASM scalar SSE kernel computing car acceleration across float matrices.",
+      details: "Computes acceleration (m/s²) for Y × 3 single-precision float matrices (Vi, Vf, T), comparing a -O2 C implementation (auto-vectorization disabled) against hand-written Windows x86-64 NASM assembly using scalar SSE instructions (movss, divss, subss, cvtss2si), timed over 30 runs per size up to 10,000 rows.",
+      icon: "terminal",
+      tags: ["C", "x86-64 NASM", "Scalar SSE", "Benchmarking"],
+      outcomes: [
+        "100% output parity between C and x86-64 NASM across all 30 runs for Y = 10 to 10,000 rows",
+        "Linear scaling averaging ~3.3 ns per car (~33.2 µs at 10,000 rows, within ~1% parity)",
+        "Automated Windows x64 build script, CSV benchmark runner, and YouTube walkthrough",
+      ],
+      demoUrl: "https://youtu.be/NB8Ugvga-3I",
+      repoUrl: "https://github.com/isthatpaul/car-acceleration-x64",
+    },
+    {
+      id: "enlistment-ddb",
+      title: "Enlistment DDB",
+      context: "Distributed Databases · Team project",
+      category: "Distributed Systems",
+      summary: "Three-node distributed course-enlistment database with an Express API, React dashboard, cross-node replication, and log-based failure recovery.",
+      details: "Splits course sections across a central MySQL node and two horizontal fragments (id < 1000 and id >= 1000) with atomic SELECT ... FOR UPDATE enlistment transactions, outbox-queued replication when fragments go offline, failover reads, and an automated log-based global failure and recovery test suite.",
       icon: "database",
-      tags: ["SQL", "Relational Design", "Data Modeling"],
-      outcomes: ["Normalized ER schema & keys", "Usage-to-invoice table mapping", "Reporting-ready SQL structure"],
+      tags: ["MySQL", "Express", "React", "Distributed DB"],
+      outcomes: [
+        "Three-node MySQL fragmentation (Central + 2 fragments) with outbox replication & read failover",
+        "Atomic enlistment & withdrawal endpoints using row-level SELECT ... FOR UPDATE locking",
+        "Log-based global failure recovery and automated 3× failure-and-recovery test suite",
+      ],
+      repoUrl: "https://github.com/jiylu/enrollment-ddb-1",
     },
     {
-      id: "train-delay-router",
-      title: "Train Delay Router",
-      context: "Algorithms & Data Structures",
-      category: "Software & Systems",
-      summary: "Java graph-routing solver that weights LRT and MRT edges with station delays to compare alternative rail paths.",
-      details: "Modeled rail stations and transfers as a weighted graph in Java, adjusting edge weights for service delays to compute and compare shortest-time routes when disruptions change the fastest path across the network.",
-      icon: "route",
-      tags: ["Java", "Graphs", "Algorithms"],
-      outcomes: ["Weighted transit graph model", "Delay-adjusted edge routing", "Shortest-path route comparison"],
-      previewImage: {
-        src: assetPath("/assets/life/poster-showcase.jpg"),
-        alt: "Paul presenting the LRT and MRT Delay App research poster at DLSU",
-        caption: "LRT & MRT Delay App research poster showcase at DLSU.",
-      },
+      id: "lockin-app",
+      title: "Lockin",
+      context: "Independent React & TypeScript app",
+      category: "Web Application",
+      summary: "Minimalist deep-work focus cockpit combining a Pomodoro timer, pinned task list, Web Audio ambient soundscapes, and daily streak tracking.",
+      details: "Built with React 19, TypeScript, and Vite as an offline-capable focus workspace featuring 25/5/15-minute Pomodoro sessions, keyboard shortcuts, task filtering and pinning, generative ambient audio (rain, fireplace, café, forest) via the Web Audio API, and localStorage persistence with automatic midnight streak resets.",
+      icon: "timer",
+      tags: ["TypeScript", "React", "Vite", "Web Audio API"],
+      outcomes: [
+        "Pomodoro focus timer with progress ring, Space/Enter shortcuts, and live tab-title countdown",
+        "Task management with pinning, status filtering, and offline localStorage persistence",
+        "Web Audio API ambient soundscapes and daily focus-minute streak tracker",
+      ],
+      liveUrl: "https://lockin-app-gold.vercel.app/",
+      liveLabel: "Live app",
+      repoUrl: "https://github.com/isthatpaul/lockin-app",
     },
-  ] satisfies AcademicWork[],
+  ] satisfies Project[],
   experience: [
     {
       id: "dlsu-data-science-society",
